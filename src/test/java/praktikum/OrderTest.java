@@ -26,6 +26,8 @@ public class OrderTest {
         orderPageObj.fillInOrderInfo();
         //проверяем, что отобразился текст с успешно оформленным заказом
         assertTrue(orderPageObj.confirmOrder().isDisplayed());
+        //проверяем, что отобразилась кнопка "Посмотреть статус"
+        assertTrue(orderPageObj.getShowOrderStatusButton().isDisplayed());
     }
 
     @ParameterizedTest

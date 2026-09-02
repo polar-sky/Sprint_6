@@ -42,7 +42,6 @@ public class MainPage {
         HEADER(By.xpath("//*[@class='Button_Button__ra12g']")),
         //Кнопка "Заказать" в body страницы
         BODY(By.cssSelector("div.Home_FinishButton__1_cWm button"));
-        //BODY(By.className("Button_Button__ra12g Button_UltraBig__UU3Lp"));
 
         private final By locator;
 
