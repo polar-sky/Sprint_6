@@ -26,20 +26,5 @@ public class MainPageTest {
         assertEquals(EXPECTED_QA, ACTUAL_QA);
     }
 
-    @ParameterizedTest
-    @EnumSource(MainPage.OrderEntryPoint.class)
-    @DisplayName("Проверка точек входа для заказа самоката")
-    void orderEntryPointTest(MainPage.OrderEntryPoint entryPoint){
-        MainPage mainPageObj = new MainPage(extension.getDriver());
-
-        // Кликаем по кнопке заказа
-        mainPageObj.orderScooter(entryPoint.getLocator());
-
-        // Проверяем, что окно заказа открылось
-        mainPageObj.isOrderPageOpened();
-
-        assertTrue(mainPageObj.isOrderPageOpened(),
-                String.format("Окно заказа должно быть видимым через точку входа: %s", entryPoint));
-    }
 }
 

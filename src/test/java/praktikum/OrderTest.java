@@ -3,6 +3,8 @@ package praktikum;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -26,4 +28,19 @@ public class OrderTest {
         assertTrue(orderPageObj.confirmOrder().isDisplayed());
     }
 
+    @ParameterizedTest
+    @EnumSource(MainPage.OrderEntryPoint.class)
+    @DisplayName("Проверка точек входа для заказа самоката")
+    void orderEntryPointTest(MainPage.OrderEntryPoint entryPoint){
+        MainPage mainPageObj = new MainPage(extension.getDriver());
+
+        // Кликаем по кнопке заказа
+        mainPageObj.orderScooter(entryPoint.getLocator());
+
+        // Проверяем, что окно заказа открылось
+        mainPageObj.isOrderPageOpened();
+
+        assertTrue(mainPageObj.isOrderPageOpened(),
+                String.format("Окно заказа должно быть видимым через точку входа: %s", entryPoint));
+    }
 }
