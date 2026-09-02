@@ -65,7 +65,8 @@ public class MainPage {
         for (WebElement question : questions) {
             String questionText = question.getText();
             question.click();
-            Thread.sleep(1000); // Даем время на анимацию
+            new WebDriverWait(driver, Duration.ofSeconds(EXPLICIT_WAIT))
+                    .until(ExpectedConditions.visibilityOf(driver.findElement(answer))); // Даем время на анимацию
             String answerText = driver.findElement(answer).getText();
             ACTUAL_QA.put(questionText, answerText);
         }
