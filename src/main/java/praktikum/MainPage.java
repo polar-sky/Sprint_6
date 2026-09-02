@@ -39,9 +39,10 @@ public class MainPage {
     //Локаторы двух точек входа
     public enum OrderEntryPoint {
         //Кнопка "Заказать" в header страницы
-        HEADER(By.xpath("/html/body/div/div/div[1]/div[1]/div[2]/button[1]")),
+        HEADER(By.xpath("//*[@class='Button_Button__ra12g']")),
         //Кнопка "Заказать" в body страницы
-        BODY(By.xpath("/html/body/div/div/div/div[4]/div[2]/div[5]/button"));
+        BODY(By.cssSelector("div.Home_FinishButton__1_cWm button"));
+        //BODY(By.className("Button_Button__ra12g Button_UltraBig__UU3Lp"));
 
         private final By locator;
 

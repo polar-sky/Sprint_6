@@ -43,11 +43,11 @@ public class OrderPage {
     //Комментарий для курьера
     By commentInput = By.xpath("//input[@placeholder='Комментарий для курьера']");
     //Кнопка "Заказать"
-    By orderButton = By.xpath("//*[@id=\"root\"]/div/div[2]/div[3]/button[2]");
+    By orderButton = By.xpath("//div[@class='Order_Buttons__1xGrp']//button[contains(text(), 'Заказать')]");
     //Заголовок модального окна подтверждения
     By confirmModalHeader = By.cssSelector(".Order_ModalHeader__3FDaJ");
     //Кнопка Да
-    By confirmButton = By.xpath("/html/body/div/div/div[2]/div[5]/div[2]/button[2]");
+    By confirmButton = By.xpath("//button[contains(text(), 'Да')]");
     //Текст с успешно оформленным заказом
     By successOrderText = By.cssSelector(".Order_Text__2broi");
 
