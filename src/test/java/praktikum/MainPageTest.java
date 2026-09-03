@@ -17,7 +17,7 @@ public class MainPageTest {
     @ParameterizedTest(name = "Проверка вопроса: {0}")
     @DisplayName("Проверка блока 'Важные вопросы'")
     @MethodSource("provideQuestionsAndAnswers")
-    void faqTest(String expectedQuestion, String expectedAnswer) throws InterruptedException {
+    void faqTest(String expectedQuestion, String expectedAnswer){
         MainPage mainPageObj = new MainPage(extension.getDriver());
 
         // Получаем фактический ответ, если искомый вопрос есть на странице
