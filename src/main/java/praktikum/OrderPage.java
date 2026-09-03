@@ -8,6 +8,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static praktikum.EnvConfig.EXPLICIT_WAIT;
 
 public class OrderPage {
@@ -50,6 +51,10 @@ public class OrderPage {
     By confirmButton = By.xpath("//button[contains(text(), 'Да')]");
     //Текст с успешно оформленным заказом
     By successOrderText = By.cssSelector(".Order_Text__2broi");
+    //Кнопка "Посмотреть статус"
+    //By showOrderStatusButton = By.cssSelector("div.Order_NextButton__1_rCA button");
+
+    By showOrderStatusButton = By.className("Button_Middle__1CSJM");
 
     public void fillInPersonalInfo() {
         driver.findElement(nameInput).sendKeys("Акакий");
@@ -86,6 +91,12 @@ public class OrderPage {
 
         return driver.findElement(successOrderText);
     }
+
+    public WebElement getShowOrderStatusButton(){
+        return driver.findElement(showOrderStatusButton);
+    }
+    
+
 
     public OrderPage(WebDriver driver) {
         this.driver = driver;
