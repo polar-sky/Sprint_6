@@ -16,7 +16,7 @@ public class OrderTest {
 
     @Test
     @DisplayName("Заказ самоката")
-    void makeOrderTest() {
+    void makeOrderTest(){
         OrderPage orderPageObj = new OrderPage(extension.getDriver());
         MainPage mainPageObj = new MainPage(extension.getDriver());
         // Найти и нажать кнопку "Заказать"

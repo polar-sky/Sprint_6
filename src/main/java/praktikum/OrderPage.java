@@ -53,7 +53,7 @@ public class OrderPage {
     //Кнопка "Посмотреть статус"
     //By showOrderStatusButton = By.cssSelector("div.Order_NextButton__1_rCA button");
 
-    By showOrderStatusButton = By.className("Button_Middle__1CSJM");
+    By showOrderStatusButton = By.xpath("//button[contains(text(), 'Посмотреть статус')]");
 
     public void fillInPersonalInfo() {
         driver.findElement(nameInput).sendKeys("Акакий");
